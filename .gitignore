@@ -1,0 +1,7 @@
+sqlfix-out/
+*.ini
+!sqlfix.example.ini
+__pycache__/
+*.pyc
+*.egg-info/
+build/

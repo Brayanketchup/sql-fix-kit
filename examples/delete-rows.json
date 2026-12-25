@@ -1,0 +1,13 @@
+{
+  "_comment": "Remove a test user. Children first. Stops if the user has orders.",
+  "ticket": "SUP-1044",
+  "folder": "SUP-1044 test user",
+  "description": "Remove test user 104 and its settings",
+  "refuse_if": [
+    {"select": "SELECT id FROM orders WHERE user_id = 104", "because": "user 104 has orders"}
+  ],
+  "targets": [
+    {"table": "user_settings", "pk": "id", "select": "SELECT id FROM user_settings WHERE user_id = 104", "guard_cols": ["user_id", "name"]},
+    {"table": "users", "pk": "id", "ids": [104], "guard_cols": ["name"], "expect_rows": 1}
+  ]
+}
