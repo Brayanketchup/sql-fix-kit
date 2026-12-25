@@ -1,0 +1,13 @@
+{
+  "_comment": "Unlock two accounts, but only if they are still locked for this reason.",
+  "ticket": "SUP-1042",
+  "folder": "SUP-1042 unlock accounts",
+  "description": "Unlock accounts 101 and 102 after the failed import",
+  "table": "users",
+  "pk": "id",
+  "ids": [101, 102],
+  "set": {"locked": 0, "updated_at": {"raw": "NOW()"}},
+  "where": "lock_reason = 'import'",
+  "label_cols": ["name"],
+  "expect_rows": 2
+}

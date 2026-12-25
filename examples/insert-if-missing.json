@@ -1,0 +1,11 @@
+{
+  "_comment": "Give user 103 the same setting row as user 101. The auto-increment id is not copied.",
+  "ticket": "SUP-1043",
+  "folder": "SUP-1043 missing setting",
+  "description": "Add the missing export setting for user 103",
+  "table": "user_settings",
+  "key": ["user_id", "name"],
+  "copy_from": {"where": {"user_id": 101, "name": "export"}, "exclude": ["id"]},
+  "rows": [{"user_id": 103}],
+  "expect_rows": 1
+}

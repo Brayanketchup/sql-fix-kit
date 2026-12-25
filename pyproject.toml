@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sql-fix-kit"
+version = "1.0.0"
+description = "Write data-fix SQL that is safe to run by hand: guarded, repeatable, with a backup and an undo"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = ["pymysql>=1.1", "openpyxl>=3.1"]
+
+[project.scripts]
+sqlfix = "sqlfix.__main__:main"
+
+[tool.setuptools]
+packages = ["sqlfix"]
